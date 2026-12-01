@@ -4606,7 +4606,6 @@ int dm_easy_mesh_t::init()
     m_sta_assoc_map = hash_map_create();
     m_sta_dassoc_map = hash_map_create();
     m_ap_mld_map = hash_map_create();
-    m_wifi_data = static_cast<webconfig_subdoc_data_t*> (malloc(sizeof(webconfig_subdoc_data_t)));
     memset(&m_db_cfg_param, 0, sizeof(em_db_cfg_param_t));
 
     // Initialize MLO policy for both fronthaul and backhaul
