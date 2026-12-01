@@ -16128,19 +16128,18 @@ TEST(dm_easy_mesh_t, get_radio_data_valid_interface)
     const char* testName = "get_radio_data_valid_interface";
     std::cout << "Entering " << testName << " test" << std::endl;
     dm_easy_mesh_t mesh;
-    mesh.m_wifi_data = new webconfig_subdoc_data_t{};
-    mesh.m_wifi_data->u.decoded.num_radios = 2;
-    strncpy(mesh.m_wifi_data->u.decoded.radios[0].name, "wlan0", sizeof(mesh.m_wifi_data->u.decoded.radios[0].name));
-    strncpy(mesh.m_wifi_data->u.decoded.radios[1].name, "wlan1", sizeof(mesh.m_wifi_data->u.decoded.radios[1].name));
+    webconfig_subdoc_data_t *wifi_data = mesh.alloc_wifi_data();
+    ASSERT_NE(wifi_data, nullptr);
+    wifi_data->u.decoded.num_radios = 2;
+    strncpy(wifi_data->u.decoded.radios[0].name, "wlan0", sizeof(wifi_data->u.decoded.radios[0].name));
+    strncpy(wifi_data->u.decoded.radios[1].name, "wlan1", sizeof(wifi_data->u.decoded.radios[1].name));
     em_interface_t iface;
     strncpy(iface.name, "wlan1", sizeof(iface.name));
     std::cout << "Invoking get_radio_data(iface.name=" << iface.name << ")" << std::endl;
     rdk_wifi_radio_t* radio = mesh.get_radio_data(&iface);
     std::cout << "Retrieved radio name = " << (radio ? radio->name : "NULL") << std::endl;
-    EXPECT_TRUE(radio != nullptr);
+    ASSERT_TRUE(radio != nullptr);
     EXPECT_STREQ(radio->name, "wlan1");
-    delete mesh.m_wifi_data;
-    mesh.m_wifi_data = nullptr;
     std::cout << "Exiting " << testName << " test" << std::endl;
 }
 
@@ -16169,17 +16168,16 @@ TEST(dm_easy_mesh_t, get_radio_data_invalid_interface)
     const char* testName = "get_radio_data_invalid_interface";
     std::cout << "Entering " << testName << " test" << std::endl;
     dm_easy_mesh_t mesh;
-    mesh.m_wifi_data = new webconfig_subdoc_data_t{};
-    mesh.m_wifi_data->u.decoded.num_radios = 1;
-    strncpy(mesh.m_wifi_data->u.decoded.radios[0].name, "wlan0", sizeof(mesh.m_wifi_data->u.decoded.radios[0].name));
+    webconfig_subdoc_data_t *wifi_data = mesh.alloc_wifi_data();
+    ASSERT_NE(wifi_data, nullptr);
+    wifi_data->u.decoded.num_radios = 1;
+    strncpy(wifi_data->u.decoded.radios[0].name, "wlan0", sizeof(wifi_data->u.decoded.radios[0].name));
     em_interface_t iface;
     strncpy(iface.name, "wlan5", sizeof(iface.name));
     std::cout << "Invoking get_radio_data(iface.name=" << iface.name << ")" << std::endl;
     rdk_wifi_radio_t* radio = mesh.get_radio_data(&iface);
     std::cout << "Retrieved radio = " << (radio ? radio->name : "NULL") << std::endl;
     EXPECT_TRUE(radio == nullptr);
-    delete mesh.m_wifi_data;
-    mesh.m_wifi_data = nullptr;
     std::cout << "Exiting " << testName << " test" << std::endl;
 }
 
@@ -16210,7 +16208,7 @@ TEST(dm_easy_mesh_t, get_radio_data_null_wifi_data)
     const char* testName = "get_radio_data_null_wifi_data";
     std::cout << "Entering " << testName << " test" << std::endl;
     dm_easy_mesh_t mesh;
-    mesh.m_wifi_data = nullptr;
+    ASSERT_EQ(mesh.get_wifi_data(), nullptr);
     em_interface_t iface;
     strncpy(iface.name, "wlan0", sizeof(iface.name));
     std::cout << "Invoking get_radio_data(iface.name=" << iface.name << ")" << std::endl;
