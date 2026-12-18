@@ -128,7 +128,7 @@ jobs:
           make -j $(nproc)
         fi
         cd /tmp/cjson/cJSON-1.7.18/build
-        make install
+        cmake --install .
         # Update dynamic linker run-time bindings
         ldconfig
 
