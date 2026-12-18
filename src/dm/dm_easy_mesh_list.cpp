@@ -1826,6 +1826,11 @@ dm_easy_mesh_t *dm_easy_mesh_list_t::get_data_model(const char *net_id, const un
     mac_addr_str_t mac_str;
     em_2xlong_string_t	key;
 
+    // macbytes_to_string() leaves mac_str untouched for a NULL mac
+    if (net_id == NULL || al_mac == NULL) {
+        return NULL;
+    }
+
     dm_easy_mesh_t::macbytes_to_string(const_cast<unsigned char *> (al_mac), mac_str);
     snprintf(key, sizeof(key), "%s@%s", net_id, mac_str);
     dm = static_cast<dm_easy_mesh_t *> (hash_map_get(m_list, key));
